@@ -1,0 +1,13 @@
+# =============================================================================
+# FILE:     .gitignore
+# OWNER:    Rayyan Ahmad Butt (2025727)
+# PURPOSE:  Keep caches, virtual envs and bulky generated files out of Git.
+# =============================================================================
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+cache/
+data/raw/
+results/*.csv
