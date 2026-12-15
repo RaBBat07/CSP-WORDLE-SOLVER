@@ -1,0 +1,12 @@
+# =============================================================================
+# FILE:     requirements.txt
+# OWNER:    Rayyan Ahmad Butt (2025727)
+# PURPOSE:  External dependencies (everything else is Python standard library).
+#           Python >= 3.10 required (uses `X | None` type hints).
+#   numpy      -> pattern matrix, vectorised pruning and entropy
+#   matplotlib -> result charts (Agg backend, no display needed)
+#   pytest     -> optional nicer test runner (tests also run with unittest)
+# =============================================================================
+numpy>=1.24
+matplotlib>=3.7
+pytest>=7.0
