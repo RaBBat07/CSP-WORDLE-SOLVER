@@ -11,3 +11,5 @@ venv/
 cache/
 data/raw/
 results/*.csv
+*.json
+src/CSP-WORDLE-SOLVER.code-workspace
