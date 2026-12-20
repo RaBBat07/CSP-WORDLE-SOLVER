@@ -1,6 +1,4 @@
 # =============================================================================
-# FILE:     src/evaluator.py
-# OWNER:    Zubair Khan (2025915)
 # PROJECT:  Guess-Selection Heuristics for Wordle -- AI-211, GIK Institute, Fall 2026
 # -----------------------------------------------------------------------------
 # PURPOSE:

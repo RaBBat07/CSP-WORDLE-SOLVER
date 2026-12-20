@@ -1,8 +1,4 @@
 # =============================================================================
-# FILE:     src/word_lists.py
-# OWNER:    Rayyan Ahmad Butt (2025727)
-# PROJECT:  Guess-Selection Heuristics for Wordle -- AI-211, GIK Institute, Fall 2026
-# ----------------------------------------------------------------------------
 # PURPOSE:
 #   Load the two word lists the project needs:
 #     * ANSWERS  -> the domain of the hidden-word variable (the CSP domain)

@@ -1,8 +1,4 @@
 # =============================================================================
-# FILE:     src/heuristics.py
-# OWNER:    Nehan Zafar (2025590)
-# PROJECT:  Guess-Selection Heuristics for Wordle -- AI-211, GIK Institute, Fall 2026
-# -----------------------------------------------------------------------------
 # PURPOSE:
 #   Guess-selection strategies (the agent's decision rule):
 #     Baseline 1  RandomFullList   - random legal word, ignores feedback

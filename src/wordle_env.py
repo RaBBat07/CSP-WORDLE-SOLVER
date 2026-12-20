@@ -1,8 +1,4 @@
 # =============================================================================
-# FILE:     src/wordle_env.py
-# OWNER:    Rayyan Ahmad Butt (2025727)
-# PROJECT:  Guess-Selection Heuristics for Wordle -- AI-211, GIK Institute, Fall 2026
-# ----------------------------------------------------------------------------
 # PURPOSE:
 #The Wordle ENVIRONMENT (simulator):
 #1. exact feedback rules, including duplicate letters

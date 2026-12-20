@@ -1,43 +1,68 @@
 # <!--
 
-FILE: data/README.md
-OWNER: Rayyan Ahmad Butt (2025727)
-PURPOSE: Where the word lists come from, their licences, and how to build them.
+PURPOSE: Skeleton for the final report. Fill every [bracket] from the files
+in results/ (summary.md, failure_analysis.md, the four PNG charts).
 =============================================================================
 -->
 
-# Word lists
+# Guess-Selection Heuristics for Wordle: Final Report
 
-The program looks for two plain-text files here (one word per line):
+**AI-211 Artificial Intelligence and Machine Learning, Fall 2026, GIK Institute**
+Rayyan Ahmad Butt (2025727) · Nehan Zafar (2025590) · Zubair Khan (2025915)
+Instructor: Dr. Asad Mahmood
 
-| File          | Role                                                 | Required?                                             |
-| ------------- | ---------------------------------------------------- | ----------------------------------------------------- |
-| `answers.txt` | CSP domain: words that can be the hidden target      | optional (falls back to the built-in 157-word sample) |
-| `allowed.txt` | extra legal guesses (answers are always allowed too) | optional                                              |
+## 1. Problem formulation
 
-## Option A (clear licence, recommended): dwyl/english-words
+- Variable X = hidden word; domain D(X) = answer list ([N] words, source: [cite]).
+- Percept after guess g: pattern p = feedback(g, X) ∈ {0..242}.
+- Constraint added: feedback(g, X) = p. Knowledge base = set of all constraints so far.
+- Candidates = models of the KB = words consistent with every observation (domain pruning).
 
-- Source: https://github.com/dwyl/english-words (file `words_alpha.txt`)
-- Licence: The Unlicense (public domain dedication); check `LICENSE.md` in the repo when you download it.
+## 2. Strategies
 
-```bash
-mkdir -p data/raw
-curl -L -o data/raw/words_alpha.txt https://raw.githubusercontent.com/dwyl/english-words/master/words_alpha.txt
-python main.py prepare-words data/raw/words_alpha.txt data/allowed.txt     # ~15,900 five-letter words
-```
+| Name        | Rule                                              | Uses feedback? | Complexity per guess   |
+| ----------- | ------------------------------------------------- | -------------- | ---------------------- | --- | ---- |
+| Baseline 1  | random legal word                                 | no             | O(1)                   |
+| Baseline 2  | random candidate                                  | yes            | O(1)                   |
+| Heuristic A | max distinct-letter frequency over candidates     | yes            | O(n)                   |
+| Heuristic B | max entropy H(g) over all legal guesses           | yes            | O(                     | G   | · n) |
+| Lookahead   | depth-[d] expectimin over top-[k] entropy guesses | yes            | ≈ O(k² · n · patterns) |
 
-That list has many obscure words, so it makes a good **guess** list. For the **answer** list either
-pick a common-word subset (state how you chose it in the report) or use Option B.
+Explain the duplicate-letter choice for Heuristic A (distinct letters, document frequency) and why.
 
-## Option B: original Wordle answer list (2,315 words)
+## 3. Experimental setup
 
-Most Wordle papers and blog posts use the original game's 2,315-word answer list and its ~10,600 extra
-allowed guesses, which are mirrored in many public GitHub repositories. These lists come from the game's
-source code (Josh Wardle / The New York Times) and have **no clear open licence**. If you use them:
-cite the exact URL and commit you downloaded, say in the report that they are used only for academic
-benchmarking, and consider leaving them out of a public repo (add `data/answers.txt` to `.gitignore`).
+- Targets: [all N answers / limit]; random baselines over [S] seeds.
+- Hard cap [15] guesses; win = solved in ≤ 6.
+- Machine: [CPU, RAM, Python version]. Opening guess of Heuristic B is cached (computed once).
 
-## Built-in sample
+## 4. Results
 
-If no files are present, `src/word_lists.py` uses a hand-picked 157-word sample containing several
-hard families (\_IGHT, \_OUND, \_ATCH, SHA_E, \_ASTE, \_ILLS). Force it with `--sample`.
+Paste `results/summary.md` here.
+
+![Guess distribution](../results/guess_distribution.png)
+![Comparison](../results/strategy_comparison.png)
+![Runtime vs performance](../results/runtime_vs_performance.png)
+![Domain shrinkage](../results/domain_shrinkage.png)
+
+## 5. Discussion: where heuristics fail
+
+- **Near-identical families** (`python main.py families`): e.g. [_IGHT: ...]. When k words differ in one
+  position, each guess that uses only candidate words removes about one of them, so the agent may need up to k guesses.
+  Entropy can escape by playing a non-candidate "probe" word that tests several differing letters at once
+  (show one example game from `games.csv`).
+- **Heuristic A** ignores _where_ letters are and how the candidates split, so it over-values common letters
+  that do not separate the candidates. [Give its losses from failure_analysis.md].
+- **Cost of entropy:** opening move scores |G| × |answers| ≈ [N] patterns; later moves are cheap because n is small.
+  Report [ms/guess] and the one-off pattern-matrix build time.
+- **Lookahead:** gain of [x] guesses on average / worst case [a → b] for [y]× runtime. Does it pay off?
+
+## 6. Conclusion and future work
+
+[3–5 sentences.] Possible extensions: hard mode (guesses must be candidates), minimising worst case
+instead of expected guesses, larger k / depth with pruning.
+
+## 7. Reproducibility
+
+`git clone ...`, `pip install -r requirements.txt`, word-list steps from `data/README.md`,
+`python main.py eval --seeds 5 --out results`. Commit hash of the reported run: [hash].

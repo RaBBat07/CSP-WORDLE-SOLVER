@@ -1,9 +1,4 @@
 # =============================================================================
-# FILE:     src/csp_solver.py
-# OWNER:    Nehan Zafar (2025590)
-# PROJECT:  Guess-Selection Heuristics for Wordle -- AI-211, GIK Institute, Fall 2026
-# -----------------------------------------------------------------------------
-# PURPOSE:
 #   The agent's KNOWLEDGE BASE and CSP DOMAIN PRUNING.
 #     * Variable : the hidden word X
 #     * Domain   : D(X) = answer list

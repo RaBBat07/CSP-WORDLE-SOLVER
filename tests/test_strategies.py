@@ -1,8 +1,4 @@
 # =============================================================================
-# FILE:     tests/test_strategies.py
-# OWNER:    Nehan Zafar (2025590)
-# PROJECT:  Guess-Selection Heuristics for Wordle -- AI-211, GIK Institute, Fall 2026
-# -----------------------------------------------------------------------------
 # PURPOSE:
 #   Tests for the strategies: entropy maths, Heuristic A duplicate-letter rule,
 #   determinism / seeding, and that every strategy actually finishes games.

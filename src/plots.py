@@ -1,8 +1,4 @@
 # =============================================================================
-# FILE:     src/plots.py
-# OWNER:    Zubair Khan (2025915)
-# PROJECT:  Guess-Selection Heuristics for Wordle -- AI-211, GIK Institute, Fall 2026
-# -----------------------------------------------------------------------------
 # PURPOSE:
 #   Matplotlib figures for the report (saved as PNG into the results folder):
 #     1. guess_distribution.png   grouped histogram of guesses per strategy

@@ -1,7 +1,5 @@
 <!--
 =============================================================================
-FILE:     data/README.md
-OWNER:    Rayyan Ahmad Butt (2025727)
 PURPOSE:  Where the word lists come from, their licences, and how to build them.
 =============================================================================
 -->

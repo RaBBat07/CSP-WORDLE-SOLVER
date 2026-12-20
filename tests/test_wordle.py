@@ -1,8 +1,4 @@
 # =============================================================================
-# FILE:     tests/test_wordle.py
-# OWNER:    Rayyan Ahmad Butt (2025727)
-# PROJECT:  Guess-Selection Heuristics for Wordle -- AI-211, GIK Institute, Fall 2026
-# ----------------------------------------------------------------------------
 # PURPOSE:
 #   Unit tests for the simulator, the pattern matrix and CSP pruning.
 #   Edge cases: duplicate letters in guess, duplicate letters in target,
